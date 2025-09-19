@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #de39ff 0%, #d9e8ff 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .moon {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      position: absolute;
+      top: +80px;
+      background-size: cover;
+      background-position: center;
+      z-index: -50;
+      opacity: 0.4;
+    }
+    
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 500px;
+      width: 100%;
+      background-attachment: fixed;
+    }
+    
+    .login-image {
+      width: 150px;
+      bottom: +20px;
+      margin-bottom: 30px;
+      border-radius: 50%;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .login-box {
+      background: rgb(143, 15, 115);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0px 5px 25px rgba(235, 72, 153, 0.9);
+      width: 100%;
+      max-width: 320px;
+    }
+    
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #fff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 24px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+    }
+    
+    .login-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+    }
+    
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+    
+    .login-box button:hover {
+      background: #0056b3;
+    }
+    
+    .message {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      font-family: 'Courier New', Courier, monospace;
+      display: none;
+    }
+    
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="100.gif" alt="Login Image" class="login-image">
+    <div class="moon">
+      <img src="Elements/38-DsKdVE8R.webp" alt="Moon Image" width="100%" height="100%">
+    </div>
+    
+    <div class="login-box">
+      <h2>Login plzzz...</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Name</label>
+          <input type="text" id="username" placeholder="Enter your name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="pass">Password</label>
+          <input type="password" id="pass" placeholder="Maybe it's a Day" required>
+        </div>
+        
+        <button type="submit">Login</button>
+
+      </form>
+    </div>
+    
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+  // Fixed username and password
+  const correctUsername = "venna mavale";
+  const correctPassword = "20/09/2005";
+  
+  document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault(); 
+    
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("pass").value;
+    const messageElement = document.getElementById("message");
+    
+    if (username === correctUsername && password === correctPassword) {
+      // Redirect to 2ndpage.html after successful login
+      window.location.href = "2ndpage.html";
+      // Optionally, clear the form
+      document.getElementById("loginForm").reset();
+    } else {
+      messageElement.textContent = "Ayiooo Ithu Illaa...";
+      messageElement.className = "message error";
+      messageElement.style.display = "block";
+    }
+  });
+</script>
+</body>
+</html
